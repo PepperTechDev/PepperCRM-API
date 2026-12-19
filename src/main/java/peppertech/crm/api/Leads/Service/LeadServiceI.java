@@ -1,6 +1,7 @@
 package peppertech.crm.api.Leads.Service;
 
 import jakarta.validation.ValidationException;
+
 import peppertech.crm.api.Leads.Model.DTO.LeadDTO;
 
 import java.util.List;
@@ -11,7 +12,8 @@ public interface LeadServiceI {
      *
      * @param leadDTO el objeto que contiene los datos del nuevo lead a crear.
      * @return el objeto {@link LeadDTO} del lead creado.
-     * @throws ValidationException, IllegalStateException si el lead ya existe o si ocurre un error durante la creación.
+     * @throws ValidationException, IllegalStateException si el lead ya existe o si ocurre un error
+     *     durante la creación.
      */
     LeadDTO createLead(LeadDTO leadDTO) throws ValidationException, IllegalStateException;
 
@@ -36,7 +38,8 @@ public interface LeadServiceI {
      * Obtiene un lead por su correo electrónico.
      *
      * @param email el correo electrónico del lead a obtener.
-     * @return el objeto {@link LeadDTO} correspondiente al lead con el correo electrónico proporcionado.
+     * @return el objeto {@link LeadDTO} correspondiente al lead con el correo electrónico
+     *     proporcionado.
      * @throws Exception si no se encuentra el lead o si ocurre un error.
      */
     LeadDTO getLeadByEmail(String email) throws Exception;
@@ -62,7 +65,7 @@ public interface LeadServiceI {
     /**
      * Actualiza los datos de un lead.
      *
-     * @param id          el identificador único del lead a actualizar.
+     * @param id el identificador único del lead a actualizar.
      * @param updatedLead un objeto {@link LeadDTO} con los datos actualizados del lead.
      * @return el objeto {@link LeadDTO} con los datos del lead actualizado.
      * @throws Exception si no se encuentra el lead o si ocurre un error durante la actualización.
@@ -77,5 +80,4 @@ public interface LeadServiceI {
      * @throws Exception si no se encuentra el lead o si ocurre un error durante la eliminación.
      */
     String deleteLead(String id) throws Exception;
-
 }

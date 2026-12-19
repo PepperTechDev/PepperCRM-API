@@ -3,6 +3,7 @@ package peppertech.crm.api.Leads.Mapper;
 import org.bson.types.ObjectId;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+
 import peppertech.crm.api.Leads.Model.DTO.LeadDTO;
 import peppertech.crm.api.Leads.Model.Entity.Lead;
 
@@ -40,6 +41,5 @@ public interface LeadMapper {
     default String dateToString(Date date) {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         return formatter.format(date);
-
     }
 }

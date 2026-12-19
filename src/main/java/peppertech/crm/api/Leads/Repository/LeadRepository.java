@@ -3,18 +3,17 @@ package peppertech.crm.api.Leads.Repository;
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
+
 import peppertech.crm.api.Leads.Model.Entity.Lead;
 
 import java.util.List;
 
-/**
- * Repository interface for accessing Lead documents in MongoDB.
- */
+/** Repository interface for accessing Lead documents in MongoDB. */
 public interface LeadRepository extends MongoRepository<Lead, ObjectId> {
 
     /**
-     * Searches for a list of leads whose first name matches the provided pattern,
-     * performing a case-insensitive search.
+     * Searches for a list of leads whose first name matches the provided pattern, performing a
+     * case-insensitive search.
      *
      * @param name The name or pattern to search in the 'name' field of the lead.
      * @return A list of leads whose name matches the given pattern.
@@ -23,8 +22,8 @@ public interface LeadRepository extends MongoRepository<Lead, ObjectId> {
     List<Lead> findByName(String name);
 
     /**
-     * Searches for a list of leads whose last name matches the provided pattern,
-     * performing a case-insensitive search.
+     * Searches for a list of leads whose last name matches the provided pattern, performing a
+     * case-insensitive search.
      *
      * @param lastname The last name or pattern to search in the 'lastname' field of the lead.
      * @return A list of leads whose last name matches the given pattern.
@@ -33,10 +32,10 @@ public interface LeadRepository extends MongoRepository<Lead, ObjectId> {
     List<Lead> findByLastname(String lastname);
 
     /**
-     * Searches for a list of leads whose name and last name match the provided patterns,
-     * performing a case-insensitive search.
+     * Searches for a list of leads whose name and last name match the provided patterns, performing
+     * a case-insensitive search.
      *
-     * @param name     The name or pattern to search in the 'name' field.
+     * @param name The name or pattern to search in the 'name' field.
      * @param lastname The last name or pattern to search in the 'lastname' field.
      * @return A list of leads matching both the name and last name patterns.
      */
@@ -55,8 +54,8 @@ public interface LeadRepository extends MongoRepository<Lead, ObjectId> {
     /**
      * Checks whether a lead exists with the specified email address.
      *
-     * <p>Returns {@code true} if a lead exists with the given email address,
-     * otherwise returns {@code false}.</p>
+     * <p>Returns {@code true} if a lead exists with the given email address, otherwise returns
+     * {@code false}.
      *
      * @param email The email address to verify.
      * @return {@code true} if a lead with the given email exists, {@code false} otherwise.

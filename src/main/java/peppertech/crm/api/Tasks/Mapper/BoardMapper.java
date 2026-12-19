@@ -4,6 +4,7 @@ import org.bson.types.ObjectId;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+
 import peppertech.crm.api.Tasks.Model.DTO.BoardDTO;
 import peppertech.crm.api.Tasks.Model.Entity.Board;
 import peppertech.crm.api.Tasks.Model.Entity.ProjectStatus;
@@ -19,7 +20,10 @@ public interface BoardMapper {
     @Mapping(source = "startDate", target = "startDate", qualifiedByName = "stringToDate")
     @Mapping(source = "endDate", target = "endDate", qualifiedByName = "stringToDate")
     @Mapping(source = "owner", target = "owner", qualifiedByName = "stringToObjectId")
-    @Mapping(source = "administrators", target = "administrators", qualifiedByName = "stringListToObjectIdList")
+    @Mapping(
+            source = "administrators",
+            target = "administrators",
+            qualifiedByName = "stringListToObjectIdList")
     @Mapping(source = "editors", target = "editors", qualifiedByName = "stringListToObjectIdList")
     @Mapping(source = "viewers", target = "viewers", qualifiedByName = "stringListToObjectIdList")
     @Mapping(source = "status", target = "status", qualifiedByName = "stringToProjectStatus")
@@ -31,7 +35,10 @@ public interface BoardMapper {
     @Mapping(source = "startDate", target = "startDate", qualifiedByName = "dateToString")
     @Mapping(source = "endDate", target = "endDate", qualifiedByName = "dateToString")
     @Mapping(source = "owner", target = "owner", qualifiedByName = "objectIdToString")
-    @Mapping(source = "administrators", target = "administrators", qualifiedByName = "objectIdListToStringList")
+    @Mapping(
+            source = "administrators",
+            target = "administrators",
+            qualifiedByName = "objectIdListToStringList")
     @Mapping(source = "editors", target = "editors", qualifiedByName = "objectIdListToStringList")
     @Mapping(source = "viewers", target = "viewers", qualifiedByName = "objectIdListToStringList")
     @Mapping(source = "status", target = "status", qualifiedByName = "projectStatusToString")
@@ -78,7 +85,6 @@ public interface BoardMapper {
     default String dateToString(Date date) {
         SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         return formatter.format(date);
-
     }
 
     @Named("stringToProjectStatus")

@@ -1,21 +1,22 @@
 package peppertech.crm.api.Tasks.Model.Entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.bson.types.ObjectId;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.io.Serializable;
 import java.util.Date;
 
-/**
- * Representa una subtarea dentro de una Card del sistema Kanban.
- */
+/** Representa una subtarea dentro de una Card del sistema Kanban. */
 @Data
 @Builder
 @NoArgsConstructor
@@ -46,5 +47,4 @@ public class Subtask implements Serializable {
 
     @Field("card")
     private ObjectId card;
-
 }

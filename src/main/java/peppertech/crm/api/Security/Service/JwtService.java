@@ -4,12 +4,15 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+
 import jakarta.validation.ValidationException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import peppertech.crm.api.Exceptions.InvalidTokenException;
 import peppertech.crm.api.Mails.Model.DTO.EmailDTO;
 import peppertech.crm.api.Mails.Service.EmailService;
@@ -17,11 +20,12 @@ import peppertech.crm.api.Mails.Validator.EmailValidatorI;
 import peppertech.crm.api.Users.Model.DTO.UserDTO;
 import peppertech.crm.api.Users.Service.UserServiceI;
 
-import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+
+import javax.crypto.SecretKey;
 
 @Service
 public class JwtService implements JwtServiceI {
@@ -32,6 +36,7 @@ public class JwtService implements JwtServiceI {
 
     @Value("${application.security.jwt.secret-key}")
     private String secretKey;
+
     @Value("${application.security.jwt.expiration}")
     private long expiration;
 
@@ -41,7 +46,8 @@ public class JwtService implements JwtServiceI {
      * @param serviceUser servicio que maneja las operaciones de base de datos.
      */
     @Autowired
-    public JwtService(UserServiceI serviceUser, EmailService emailService, EmailValidatorI emailValidator) {
+    public JwtService(
+            UserServiceI serviceUser, EmailService emailService, EmailValidatorI emailValidator) {
         this.serviceUser = serviceUser;
         this.emailService = emailService;
         this.emailValidator = emailValidator;
@@ -50,10 +56,11 @@ public class JwtService implements JwtServiceI {
     @Override
     public String Login(UserDTO reqUser) throws Exception {
         return Optional.of(serviceUser.getUserByEmail(reqUser.getEmail()))
-                .filter(userDTO -> new BCryptPasswordEncoder().matches(reqUser.getPassword(), userDTO.getPassword()))
+                .filter(userDTO ->
+                        new BCryptPasswordEncoder()
+                                .matches(reqUser.getPassword(), userDTO.getPassword()))
                 .map(validUser -> generateToken(validUser.getId(), validUser.getEmail()))
                 .orElseThrow(() -> new Exception("Invalid credentials."));
-
     }
 
     @Override
@@ -62,7 +69,6 @@ public class JwtService implements JwtServiceI {
                 .map(user -> generateToken(reqUser.getId(), user.getEmail()))
                 .orElseThrow(() -> new Exception("User already registered."));
     }
-
 
     private String generateToken(String id, String email) {
         // TODO: Refine token (email != subject)
@@ -94,7 +100,6 @@ public class JwtService implements JwtServiceI {
         UserDTO finalUser = serviceUser.getUserByEmail(email);
         finalUser.setPassword("");
         return finalUser;
-
     }
 
     @Override
@@ -115,7 +120,15 @@ public class JwtService implements JwtServiceI {
     public Boolean forgotPassword(String email) throws Exception {
         return Optional.of(serviceUser.getUserByEmail(email))
                 .map(validUser -> generateToken(validUser.getId(), validUser.getEmail()))
-                .map(token -> new EmailDTO(null, email, "Password recovery token: " + token, "Password Recovery", "", null, "true"))
+                .map(token ->
+                        new EmailDTO(
+                                null,
+                                email,
+                                "Password recovery token: " + token,
+                                "Password Recovery",
+                                "",
+                                null,
+                                "true"))
                 .map(emailService::sendSimpleMail)
                 .map(ValidDTO -> {
                     emailValidator.validateId(ValidDTO.getId());
@@ -127,7 +140,9 @@ public class JwtService implements JwtServiceI {
                     emailValidator.reset();
                     return isValid;
                 })
-                .orElseThrow(() -> new IllegalStateException("No user is associated with this email address."));
+                .orElseThrow(() ->
+                        new IllegalStateException(
+                                "No user is associated with this email address."));
     }
 
     private Boolean validateToken(String token, UserDetails userDetails) {
@@ -137,8 +152,6 @@ public class JwtService implements JwtServiceI {
         }
         String username = extractUsername(token);
         return userDetails.getUsername().equals(username) && !expirationDate.before(new Date());
-
-
     }
 
     private String createToken(Map<String, Object> claims, String username) {
@@ -148,7 +161,7 @@ public class JwtService implements JwtServiceI {
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSignKey())
-                //.signWith(getSignKey(), SignatureAlgorithm.HS256)
+                // .signWith(getSignKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
@@ -158,11 +171,7 @@ public class JwtService implements JwtServiceI {
     }
 
     private Claims extractAllClaims(String token) {
-        return Jwts.parser()
-                .verifyWith(getSignKey())
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
+        return Jwts.parser().verifyWith(getSignKey()).build().parseSignedClaims(token).getPayload();
     }
 
     private Date extractExpiration(String token) {
@@ -176,5 +185,4 @@ public class JwtService implements JwtServiceI {
     private String extractEmail(String token) {
         return extractAllClaims(token).get("email", String.class);
     }
-
 }

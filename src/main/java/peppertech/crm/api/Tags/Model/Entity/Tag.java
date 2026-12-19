@@ -2,10 +2,12 @@ package peppertech.crm.api.Tags.Model.Entity;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -13,9 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.io.Serializable;
 
-/**
- * Represents a tag (label) to categorize tasks or cards.
- */
+/** Represents a tag (label) to categorize tasks or cards. */
 @Data
 @Builder
 @NoArgsConstructor
@@ -38,5 +38,5 @@ public class Tag implements Serializable {
 
     @Size(max = 10, message = "Color must be a valid hex value")
     @Field("color")
-    private String color;  // Example: "#FF5733"
+    private String color; // Example: "#FF5733"
 }

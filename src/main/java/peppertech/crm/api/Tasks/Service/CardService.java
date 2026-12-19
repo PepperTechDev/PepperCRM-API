@@ -1,9 +1,11 @@
 package peppertech.crm.api.Tasks.Service;
 
 import jakarta.validation.ValidationException;
+
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import peppertech.crm.api.Tasks.Mapper.CardMapper;
 import peppertech.crm.api.Tasks.Model.DTO.CardDTO;
 import peppertech.crm.api.Tasks.Repository.CardRepository;
@@ -33,9 +35,7 @@ public class CardService implements CardServiceI {
     public List<CardDTO> getAllCards() throws Exception {
         return Optional.of(cardRepository.findAll())
                 .filter(boards -> !boards.isEmpty())
-                .map(users -> users.stream()
-                        .map(cardMapper::toDTO)
-                        .collect(Collectors.toList()))
+                .map(users -> users.stream().map(cardMapper::toDTO).collect(Collectors.toList()))
                 .orElseThrow(() -> new Exception("There is no card."));
     }
 

@@ -1,5 +1,7 @@
 package peppertech.crm.api.Leads.Validator;
 
+import static peppertech.crm.api.Leads.Validator.LeadRegex.*;
+
 import org.bson.types.ObjectId;
 import org.springframework.stereotype.Component;
 
@@ -7,17 +9,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import static peppertech.crm.api.Leads.Validator.LeadRegex.*;
-
 /**
  * Clase de validación para los leads.
- * <p>
- * Esta clase proporciona métodos para validar diferentes campos de un lead, como el ID, nombre, apellido, correo electrónico,
- * contraseña (si aplica) y rol (si aplica). Si algún campo no cumple con las restricciones definidas, se añaden errores a la lista.
- * </p>
- * <p>
- * Los métodos de validación devuelven los errores como una lista de cadenas y mantienen un estado de validez.
- * </p>
+ *
+ * <p>Esta clase proporciona métodos para validar diferentes campos de un lead, como el ID, nombre,
+ * apellido, correo electrónico, contraseña (si aplica) y rol (si aplica). Si algún campo no cumple
+ * con las restricciones definidas, se añaden errores a la lista.
+ *
+ * <p>Los métodos de validación devuelven los errores como una lista de cadenas y mantienen un
+ * estado de validez.
  */
 @Component
 public class LeadValidator implements LeadValidatorI {

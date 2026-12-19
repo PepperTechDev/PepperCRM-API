@@ -1,6 +1,5 @@
 package peppertech.crm.api.Security.Config;
 
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +14,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
 import peppertech.crm.api.Security.Config.Filters.JwtAuthFilter;
 import peppertech.crm.api.Security.Config.headers.CorsConfig;
 import peppertech.crm.api.Users.Service.UserService;
@@ -30,18 +30,20 @@ public class SecurityConfiguration {
     private final CorsConfig corsConfig;
     private final JwtAuthFilter jwtAuthFilter;
     private final UserService serviceUser;
+
     @Value("${application.security.public.routes}")
     private String publicRoutes;
 
-    public SecurityConfiguration(CorsConfig corsConfig, JwtAuthFilter jwtAuthFilter, UserService serviceUser) {
+    public SecurityConfiguration(
+            CorsConfig corsConfig, JwtAuthFilter jwtAuthFilter, UserService serviceUser) {
         this.corsConfig = corsConfig;
         this.jwtAuthFilter = jwtAuthFilter;
         this.serviceUser = serviceUser;
     }
 
     /**
-     * Configura la seguridad de las solicitudes HTTP para la aplicación.
-     * Este bean define las políticas de autorización, autenticación y manejo de sesiones.
+     * Configura la seguridad de las solicitudes HTTP para la aplicación. Este bean define las
+     * políticas de autorización, autenticación y manejo de sesiones.
      *
      * @param httpSec La configuración de seguridad HTTP.
      * @return Un objeto {@link SecurityFilterChain} configurado con las políticas de seguridad.
@@ -57,22 +59,26 @@ public class SecurityConfiguration {
             publicRoutesList = List.of(publicRoutes);
         }
 
-        return httpSec
-                .csrf(Customizer.withDefaults()) // Enable default CSRF protection
+        return httpSec.csrf(Customizer.withDefaults()) // Enable default CSRF protection
                 .cors(c -> c.configurationSource(corsConfig))
                 .authorizeHttpRequests(authorizationManagerRequestMatcherRegistry -> {
-                    authorizationManagerRequestMatcherRegistry.requestMatchers(publicRoutesList.toArray(new String[0])).permitAll();
+                    authorizationManagerRequestMatcherRegistry
+                            .requestMatchers(publicRoutesList.toArray(new String[0]))
+                            .permitAll();
                     authorizationManagerRequestMatcherRegistry.anyRequest().authenticated();
                 })
                 .httpBasic(Customizer.withDefaults())
-                .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(httpSecuritySessionManagementConfigurer ->
+                        httpSecuritySessionManagementConfigurer.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
     /**
-     * Configura un proveedor de autenticación utilizando DaoAuthenticationProvider.
-     * Este bean es responsable de autenticar a los usuarios basándose en los datos de usuario proporcionados por {@link UserService}.
+     * Configura un proveedor de autenticación utilizando DaoAuthenticationProvider. Este bean es
+     * responsable de autenticar a los usuarios basándose en los datos de usuario proporcionados por
+     * {@link UserService}.
      *
      * @return Un objeto {@link AuthenticationProvider} configurado.
      */
@@ -85,8 +91,8 @@ public class SecurityConfiguration {
     }
 
     /**
-     * Configura un codificador de contraseñas utilizando {@link BCryptPasswordEncoder}.
-     * Este bean es responsable de encriptar las contraseñas de los usuarios.
+     * Configura un codificador de contraseñas utilizando {@link BCryptPasswordEncoder}. Este bean
+     * es responsable de encriptar las contraseñas de los usuarios.
      *
      * @return Un objeto {@link PasswordEncoder} que usa BCrypt para encriptar las contraseñas.
      */

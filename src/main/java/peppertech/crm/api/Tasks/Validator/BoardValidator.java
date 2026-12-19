@@ -1,7 +1,10 @@
 package peppertech.crm.api.Tasks.Validator;
 
+import static peppertech.crm.api.Tasks.Validator.BoardRegex.NAME_PATTERN;
+
 import org.bson.types.ObjectId;
 import org.springframework.stereotype.Component;
+
 import peppertech.crm.api.Tasks.Model.Entity.ProjectStatus;
 
 import java.text.SimpleDateFormat;
@@ -12,15 +15,14 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import static peppertech.crm.api.Tasks.Validator.BoardRegex.NAME_PATTERN;
-
 @Component
 public class BoardValidator implements BoardValidatorI {
     public boolean valid;
     public List<String> errors;
 
     /**
-     * Resetea el estado de la validación, marcando el usuario como válido y limpiando la lista de errores.
+     * Resetea el estado de la validación, marcando el usuario como válido y limpiando la lista de
+     * errores.
      */
     @Override
     public void Reset() {
@@ -73,9 +75,8 @@ public class BoardValidator implements BoardValidatorI {
 
     /**
      * Válida el nombre de un usuario.
-     * <p>
-     * El nombre debe tener entre 4 y 15 caracteres y solo puede contener letras.
-     * </p>
+     *
+     * <p>El nombre debe tener entre 4 y 15 caracteres y solo puede contener letras.
      *
      * @param name El nombre del usuario a validar.
      */
@@ -133,12 +134,11 @@ public class BoardValidator implements BoardValidatorI {
         }
     }
 
-
     /**
      * Validates a board's status.
-     * <p>
-     * The stauts must be one of the project status defined in the system. If the status is not valid, an error is added to the list.
-     * </p>
+     *
+     * <p>The stauts must be one of the project status defined in the system. If the status is not
+     * valid, an error is added to the list.
      *
      * @param projectStatus The board's status to validate.
      */
@@ -150,11 +150,13 @@ public class BoardValidator implements BoardValidatorI {
             return;
         }
 
-        Set<String> validProjectStatus = Arrays.stream(ProjectStatus.values())
-                .map(Enum::name).collect(Collectors.toSet());
+        Set<String> validProjectStatus =
+                Arrays.stream(ProjectStatus.values()).map(Enum::name).collect(Collectors.toSet());
 
         if (!validProjectStatus.contains(projectStatus)) {
-            errors.add("Status must be one of the following: " + String.join(", ", validProjectStatus));
+            errors.add(
+                    "Status must be one of the following: "
+                            + String.join(", ", validProjectStatus));
             valid = false;
         }
     }

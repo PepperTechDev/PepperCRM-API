@@ -4,19 +4,19 @@ import java.util.List;
 
 /**
  * Interfaz para la validación de los datos de un usuario.
- * <p>
- * Esta interfaz define los métodos necesarios para validar los campos comunes de un usuario, como el ID, nombre, apellido,
- * correo electrónico, contraseña y rol. Implementada por clases que proporcionan la lógica de validación concreta, como {@link UserValidator}.
- * </p>
+ *
+ * <p>Esta interfaz define los métodos necesarios para validar los campos comunes de un usuario,
+ * como el ID, nombre, apellido, correo electrónico, contraseña y rol. Implementada por clases que
+ * proporcionan la lógica de validación concreta, como {@link UserValidator}.
  */
 public interface UserValidatorI {
 
     /**
      * Válida el ID de un usuario.
-     * <p>
-     * El ID debe ser un identificador único y válido. Este método verifica que el ID esté correctamente formado
-     * según las reglas establecidas (por ejemplo, un identificador hexadecimal de 24 caracteres).
-     * </p>
+     *
+     * <p>El ID debe ser un identificador único y válido. Este método verifica que el ID esté
+     * correctamente formado según las reglas establecidas (por ejemplo, un identificador
+     * hexadecimal de 24 caracteres).
      *
      * @param id El identificador único del usuario a validar.
      */
@@ -24,18 +24,16 @@ public interface UserValidatorI {
 
     /**
      * Resetea el estado de la validación.
-     * <p>
-     * Este método restablece el estado de validez a "válido" y limpia la lista de errores.
-     * </p>
+     *
+     * <p>Este método restablece el estado de validez a "válido" y limpia la lista de errores.
      */
     void Reset();
 
     /**
      * Válida el nombre de un usuario.
-     * <p>
-     * El nombre debe cumplir con un patrón específico que puede incluir un rango de caracteres (por ejemplo, entre 4 y 15 caracteres),
-     * y solo debe contener letras.
-     * </p>
+     *
+     * <p>El nombre debe cumplir con un patrón específico que puede incluir un rango de caracteres
+     * (por ejemplo, entre 4 y 15 caracteres), y solo debe contener letras.
      *
      * @param name El nombre del usuario a validar.
      */
@@ -43,9 +41,8 @@ public interface UserValidatorI {
 
     /**
      * Válida el apellido de un usuario.
-     * <p>
-     * El apellido debe cumplir con un patrón específico (por ejemplo, entre 4 y 30 caracteres).
-     * </p>
+     *
+     * <p>El apellido debe cumplir con un patrón específico (por ejemplo, entre 4 y 30 caracteres).
      *
      * @param lastname El apellido del usuario a validar.
      */
@@ -53,9 +50,9 @@ public interface UserValidatorI {
 
     /**
      * Válida el correo electrónico de un usuario.
-     * <p>
-     * El correo electrónico debe seguir un patrón de formato estándar (por ejemplo, debe contener una "@" y un dominio válido).
-     * </p>
+     *
+     * <p>El correo electrónico debe seguir un patrón de formato estándar (por ejemplo, debe
+     * contener una "@" y un dominio válido).
      *
      * @param email El correo electrónico del usuario a validar.
      */
@@ -63,10 +60,9 @@ public interface UserValidatorI {
 
     /**
      * Válida la contraseña de un usuario.
-     * <p>
-     * La contraseña debe cumplir con ciertas restricciones, como una longitud mínima, al menos una letra mayúscula,
-     * una letra minúscula, un número y un carácter especial.
-     * </p>
+     *
+     * <p>La contraseña debe cumplir con ciertas restricciones, como una longitud mínima, al menos
+     * una letra mayúscula, una letra minúscula, un número y un carácter especial.
      *
      * @param password La contraseña del usuario a validar.
      */
@@ -74,10 +70,9 @@ public interface UserValidatorI {
 
     /**
      * Válida el rol de un usuario.
-     * <p>
-     * El rol debe ser uno de los roles predefinidos en el sistema. Este método asegura que el rol proporcionado
-     * coincida con los roles válidos disponibles.
-     * </p>
+     *
+     * <p>El rol debe ser uno de los roles predefinidos en el sistema. Este método asegura que el
+     * rol proporcionado coincida con los roles válidos disponibles.
      *
      * @param role El rol del usuario a validar.
      */
@@ -85,20 +80,20 @@ public interface UserValidatorI {
 
     /**
      * Devuelve el estado de validez.
-     * <p>
-     * Este método devuelve <code>true</code> si todos los campos son válidos (sin errores), y <code>false</code>
-     * si se ha encontrado algún error de validación.
-     * </p>
      *
-     * @return <code>true</code> si el usuario es válido, <code>false</code> si hay errores de validación.
+     * <p>Este método devuelve <code>true</code> si todos los campos son válidos (sin errores), y
+     * <code>false</code> si se ha encontrado algún error de validación.
+     *
+     * @return <code>true</code> si el usuario es válido, <code>false</code> si hay errores de
+     *     validación.
      */
     boolean isValid();
 
     /**
      * Obtiene la lista de errores encontrados durante la validación.
-     * <p>
-     * Este método devuelve una lista con los mensajes de error generados durante la validación de los campos.
-     * </p>
+     *
+     * <p>Este método devuelve una lista con los mensajes de error generados durante la validación
+     * de los campos.
      *
      * @return Una lista de cadenas con los mensajes de error.
      */

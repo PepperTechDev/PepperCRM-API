@@ -4,19 +4,18 @@ import java.util.List;
 
 /**
  * Interfaz para la validación de los datos de un email.
- * <p>
- * Esta interfaz define los métodos necesarios para validar los campos de un email, como el destinatario (recipient),
- * el cuerpo del mensaje (msgBody), el asunto (subject) y el archivo adjunto (attachment).
- * Implementada por clases que proporcionan la lógica de validación concreta, como {@link EmailValidator}.
- * </p>
+ *
+ * <p>Esta interfaz define los métodos necesarios para validar los campos de un email, como el
+ * destinatario (recipient), el cuerpo del mensaje (msgBody), el asunto (subject) y el archivo
+ * adjunto (attachment). Implementada por clases que proporcionan la lógica de validación concreta,
+ * como {@link EmailValidator}.
  */
 public interface EmailValidatorI {
 
     /**
      * Valida el ID del email.
-     * <p>
-     * El ID debe tener un formato hexadecimal de 24 caracteres (ObjectId).
-     * </p>
+     *
+     * <p>El ID debe tener un formato hexadecimal de 24 caracteres (ObjectId).
      *
      * @param id El ID del email a validar.
      */
@@ -24,9 +23,8 @@ public interface EmailValidatorI {
 
     /**
      * Válida el destinatario del email.
-     * <p>
-     * Debe ser una dirección de correo electrónico válida.
-     * </p>
+     *
+     * <p>Debe ser una dirección de correo electrónico válida.
      *
      * @param recipient Dirección de correo electrónico del destinatario.
      */
@@ -34,9 +32,8 @@ public interface EmailValidatorI {
 
     /**
      * Válida el cuerpo del mensaje del email.
-     * <p>
-     * Puede ser opcional, pero si se proporciona, no debe superar una longitud máxima razonable.
-     * </p>
+     *
+     * <p>Puede ser opcional, pero si se proporciona, no debe superar una longitud máxima razonable.
      *
      * @param msgBody Cuerpo del mensaje.
      */
@@ -44,9 +41,8 @@ public interface EmailValidatorI {
 
     /**
      * Válida el asunto del email.
-     * <p>
-     * Debe ser un texto corto y no vacío. Se recomienda un límite de caracteres.
-     * </p>
+     *
+     * <p>Debe ser un texto corto y no vacío. Se recomienda un límite de caracteres.
      *
      * @param subject Asunto del email.
      */
@@ -54,9 +50,9 @@ public interface EmailValidatorI {
 
     /**
      * Valida el nombre o ruta del archivo adjunto del email.
-     * <p>
-     * Puede ser opcional, pero si se incluye debe tener un formato válido (por ejemplo, nombre.extension).
-     * </p>
+     *
+     * <p>Puede ser opcional, pero si se incluye debe tener un formato válido (por ejemplo,
+     * nombre.extension).
      *
      * @param attachment Archivo adjunto.
      */
@@ -64,9 +60,8 @@ public interface EmailValidatorI {
 
     /**
      * Resetea el estado de la validación.
-     * <p>
-     * Limpia los errores y marca el validador como válido.
-     * </p>
+     *
+     * <p>Limpia los errores y marca el validador como válido.
      */
     void reset();
 

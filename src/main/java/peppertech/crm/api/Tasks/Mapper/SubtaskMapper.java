@@ -4,6 +4,7 @@ import org.bson.types.ObjectId;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+
 import peppertech.crm.api.Tasks.Model.DTO.SubtaskDTO;
 import peppertech.crm.api.Tasks.Model.Entity.Subtask;
 
@@ -46,7 +47,9 @@ public interface SubtaskMapper {
     @Named("stringToDate")
     default Date stringToDate(String date) {
         try {
-            return date != null ? new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX").parse(date) : null;
+            return date != null
+                    ? new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX").parse(date)
+                    : null;
         } catch (Exception e) {
             return null;
         }

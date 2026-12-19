@@ -1,8 +1,10 @@
 package peppertech.crm.api.Tasks.Service;
 
 import jakarta.validation.ValidationException;
+
 import org.bson.types.ObjectId;
 import org.springframework.stereotype.Service;
+
 import peppertech.crm.api.Tasks.Mapper.ColumnMapper;
 import peppertech.crm.api.Tasks.Model.DTO.ColumnDTO;
 import peppertech.crm.api.Tasks.Repository.ColumnRepository;
@@ -30,9 +32,7 @@ public class ColumnService implements ColumnServiceI {
     public List<ColumnDTO> getAllColumns() throws Exception {
         return Optional.of(columnRepository.findAll())
                 .filter(boards -> !boards.isEmpty())
-                .map(users -> users.stream()
-                        .map(columnMapper::toDTO)
-                        .collect(Collectors.toList()))
+                .map(users -> users.stream().map(columnMapper::toDTO).collect(Collectors.toList()))
                 .orElseThrow(() -> new Exception("There is no column."));
     }
 

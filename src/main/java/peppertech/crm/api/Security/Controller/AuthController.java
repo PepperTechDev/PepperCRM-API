@@ -5,10 +5,12 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import peppertech.crm.api.Exceptions.InvalidTokenException;
 import peppertech.crm.api.Responses.ErrorResponse;
 import peppertech.crm.api.Responses.TokenResponse;
@@ -17,7 +19,9 @@ import peppertech.crm.api.Users.Model.DTO.UserDTO;
 
 @RestController
 @RequestMapping("/auth")
-@Tag(name = "Autentificación", description = "Operaciones relacionadas con autentificación de usuarios")
+@Tag(
+        name = "Autentificación",
+        description = "Operaciones relacionadas con autentificación de usuarios")
 public class AuthController {
 
     private final JwtServiceI jwtService;
@@ -32,138 +36,189 @@ public class AuthController {
     @PostMapping("/login")
     @Operation(
             summary = "Iniciar sesión de usuario",
-            description = "Permite a un usuario iniciar sesión proporcionando su correo electrónico y contraseña. Retorna un token JWT si las credenciales son válidas.",
+            description =
+                    "Permite a un usuario iniciar sesión proporcionando su correo electrónico y"
+                        + " contraseña. Retorna un token JWT si las credenciales son válidas.",
             responses = {
-                    @ApiResponse(
-                            description = "Inicio de sesión exitoso",
-                            responseCode = "200",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenResponse.class))
-                    ),
-                    @ApiResponse(
-                            description = "Credenciales inválidas",
-                            responseCode = "400",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-                    )
-            }
-    )
+                @ApiResponse(
+                        description = "Inicio de sesión exitoso",
+                        responseCode = "200",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = TokenResponse.class))),
+                @ApiResponse(
+                        description = "Credenciales inválidas",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = ErrorResponse.class)))
+            })
     public ResponseEntity<?> login(@RequestBody UserDTO reqUser) {
         try {
-            return new ResponseEntity<>(new TokenResponse(jwtService.Login(reqUser)), HttpStatus.OK);
+            return new ResponseEntity<>(
+                    new TokenResponse(jwtService.Login(reqUser)), HttpStatus.OK);
         } catch (Exception e) {
-            return new ResponseEntity<>(new ErrorResponse("Error logging in: " + e.getMessage(), HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(
+                    new ErrorResponse(
+                            "Error logging in: " + e.getMessage(), HttpStatus.BAD_REQUEST.value()),
+                    HttpStatus.BAD_REQUEST);
         }
     }
 
     @PostMapping("/register")
     @Operation(
             summary = "Registro de usuario",
-            description = "Permite registrar un nuevo usuario proporcionando su correo electrónico y contraseña. Retorna un token JWT si el registro es exitoso o un error si el usuario ya existe.",
+            description =
+                    "Permite registrar un nuevo usuario proporcionando su correo electrónico y"
+                        + " contraseña. Retorna un token JWT si el registro es exitoso o un error"
+                        + " si el usuario ya existe.",
             responses = {
-                    @ApiResponse(
-                            description = "Registro exitoso",
-                            responseCode = "200",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenResponse.class))
-                    ),
-                    @ApiResponse(
-                            description = "Usuario ya existe",
-                            responseCode = "400",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-                    )
-            }
-    )
+                @ApiResponse(
+                        description = "Registro exitoso",
+                        responseCode = "200",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = TokenResponse.class))),
+                @ApiResponse(
+                        description = "Usuario ya existe",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = ErrorResponse.class)))
+            })
     public ResponseEntity<?> register(@RequestBody UserDTO reqUser) {
         try {
-            return new ResponseEntity<>(new TokenResponse(jwtService.Register(reqUser)), HttpStatus.OK);
+            return new ResponseEntity<>(
+                    new TokenResponse(jwtService.Register(reqUser)), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(
-                    new ErrorResponse("Error registering user: " + e.getMessage(), HttpStatus.BAD_REQUEST.value()),
-                    HttpStatus.BAD_REQUEST
-            );
+                    new ErrorResponse(
+                            "Error registering user: " + e.getMessage(),
+                            HttpStatus.BAD_REQUEST.value()),
+                    HttpStatus.BAD_REQUEST);
         }
     }
-
 
     @PostMapping("/password/forgot")
     @Operation(
             summary = "Solicitud de recuperación de contraseña",
-            description = "Recibe un correo electrónico y, si el usuario existe, genera un token de recuperación de contraseña y lo envía al correo proporcionado.",
+            description =
+                    "Recibe un correo electrónico y, si el usuario existe, genera un token de"
+                        + " recuperación de contraseña y lo envía al correo proporcionado.",
             responses = {
-                    @ApiResponse(
-                            description = "Correo enviado con instrucciones para restablecer la contraseña",
-                            responseCode = "200",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = Boolean.class))
-                    ),
-                    @ApiResponse(
-                            description = "Usuario no encontrado o error en el proceso",
-                            responseCode = "400",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-                    )
-            }
-    )
+                @ApiResponse(
+                        description =
+                                "Correo enviado con instrucciones para restablecer la contraseña",
+                        responseCode = "200",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = Boolean.class))),
+                @ApiResponse(
+                        description = "Usuario no encontrado o error en el proceso",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = ErrorResponse.class)))
+            })
     public ResponseEntity<?> forgotPassword(@RequestBody UserDTO reqUser) {
         try {
-            return new ResponseEntity<>(jwtService.forgotPassword(reqUser.getEmail()), HttpStatus.OK);
+            return new ResponseEntity<>(
+                    jwtService.forgotPassword(reqUser.getEmail()), HttpStatus.OK);
         } catch (Exception e) {
-            return new ResponseEntity<>(new ErrorResponse("Error recovering password: " + e.getMessage(), HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(
+                    new ErrorResponse(
+                            "Error recovering password: " + e.getMessage(),
+                            HttpStatus.BAD_REQUEST.value()),
+                    HttpStatus.BAD_REQUEST);
         }
     }
 
     @PutMapping("/password/reset")
     @Operation(
             summary = "Restablecer contraseña",
-            description = "Recibe una nueva contraseña y un token de recuperación en los headers (Authorization). Si el token es válido, actualiza la contraseña del usuario.",
+            description =
+                    "Recibe una nueva contraseña y un token de recuperación en los headers"
+                        + " (Authorization). Si el token es válido, actualiza la contraseña del"
+                        + " usuario.",
             responses = {
-                    @ApiResponse(
-                            description = "Contraseña actualizada correctamente",
-                            responseCode = "200",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = TokenResponse.class))
-                    ),
-                    @ApiResponse(
-                            description = "Token inválido o error en el proceso",
-                            responseCode = "400",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-                    )
-            }
-    )
-    public ResponseEntity<?> resetPassword(@RequestBody UserDTO reqUser, @RequestHeader("Authorization") String resetToken) {
+                @ApiResponse(
+                        description = "Contraseña actualizada correctamente",
+                        responseCode = "200",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = TokenResponse.class))),
+                @ApiResponse(
+                        description = "Token inválido o error en el proceso",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = ErrorResponse.class)))
+            })
+    public ResponseEntity<?> resetPassword(
+            @RequestBody UserDTO reqUser, @RequestHeader("Authorization") String resetToken) {
         try {
-            return new ResponseEntity<>(new TokenResponse(jwtService.resetPassword(reqUser)), HttpStatus.OK);
+            return new ResponseEntity<>(
+                    new TokenResponse(jwtService.resetPassword(reqUser)), HttpStatus.OK);
         } catch (Exception e) {
-            return new ResponseEntity<>(new ErrorResponse("Error resetting password: " + e.getMessage(), HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(
+                    new ErrorResponse(
+                            "Error resetting password: " + e.getMessage(),
+                            HttpStatus.BAD_REQUEST.value()),
+                    HttpStatus.BAD_REQUEST);
         }
     }
-
 
     @GetMapping("/verify")
     @Operation(
             summary = "Verificar token JWT",
-            description = "Verifica si el token JWT proporcionado es válido. Si es válido, retorna la información del usuario sin la contraseña.",
+            description =
+                    "Verifica si el token JWT proporcionado es válido. Si es válido, retorna la"
+                        + " información del usuario sin la contraseña.",
             responses = {
-                    @ApiResponse(
-                            description = "Token válido y usuario encontrado",
-                            responseCode = "200",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = UserDTO.class))
-                    ),
-                    @ApiResponse(
-                            description = "Token inválido",
-                            responseCode = "401",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-                    ),
-                    @ApiResponse(
-                            description = "Error al verificar",
-                            responseCode = "400",
-                            content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class))
-                    )
-            }
-    )
+                @ApiResponse(
+                        description = "Token válido y usuario encontrado",
+                        responseCode = "200",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = UserDTO.class))),
+                @ApiResponse(
+                        description = "Token inválido",
+                        responseCode = "401",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = ErrorResponse.class))),
+                @ApiResponse(
+                        description = "Error al verificar",
+                        responseCode = "400",
+                        content =
+                                @Content(
+                                        mediaType = "application/json",
+                                        schema = @Schema(implementation = ErrorResponse.class)))
+            })
     public ResponseEntity<?> verify(@RequestHeader("Authorization") String authHeader) {
         try {
             return new ResponseEntity<>(jwtService.validateAuthHeader(authHeader), HttpStatus.OK);
         } catch (InvalidTokenException e) {
-            return new ResponseEntity<>(new ErrorResponse("Invalid token: " + e.getMessage(), HttpStatus.I_AM_A_TEAPOT.value()), HttpStatus.I_AM_A_TEAPOT);
+            return new ResponseEntity<>(
+                    new ErrorResponse(
+                            "Invalid token: " + e.getMessage(), HttpStatus.I_AM_A_TEAPOT.value()),
+                    HttpStatus.I_AM_A_TEAPOT);
         } catch (Exception e) {
-            return new ResponseEntity<>(new ErrorResponse("Error verifying token: " + e.getMessage(), HttpStatus.BAD_REQUEST.value()), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(
+                    new ErrorResponse(
+                            "Error verifying token: " + e.getMessage(),
+                            HttpStatus.BAD_REQUEST.value()),
+                    HttpStatus.BAD_REQUEST);
         }
-
     }
 }

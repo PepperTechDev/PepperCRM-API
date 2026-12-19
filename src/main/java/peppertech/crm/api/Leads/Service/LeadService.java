@@ -1,9 +1,11 @@
 package peppertech.crm.api.Leads.Service;
 
 import jakarta.validation.ValidationException;
+
 import lombok.Builder;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
+
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
@@ -11,6 +13,7 @@ import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import peppertech.crm.api.Leads.Mapper.LeadMapper;
 import peppertech.crm.api.Leads.Model.DTO.LeadDTO;
 import peppertech.crm.api.Leads.Repository.LeadRepository;
@@ -23,8 +26,8 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * Esta clase implementa los métodos de servicio para la gestión de leads.
- * Incluye la validación de campos y la interacción con el repositorio de leads.
+ * Esta clase implementa los métodos de servicio para la gestión de leads. Incluye la validación de
+ * campos y la interacción con el repositorio de leads.
  */
 @Slf4j
 @Data
@@ -40,11 +43,12 @@ public class LeadService implements LeadServiceI {
      * Constructor que inyecta las dependencias del servicio.
      *
      * @param repositoryLead repositorio que maneja las operaciones de base de datos.
-     * @param mapperLead     convertidor que convierte entidades Lead a LeadDTO.
-     * @param validatorLead  validador que valida los datos de lead.
+     * @param mapperLead convertidor que convierte entidades Lead a LeadDTO.
+     * @param validatorLead validador que valida los datos de lead.
      */
     @Autowired
-    public LeadService(LeadRepository repositoryLead, LeadMapper mapperLead, LeadValidatorI validatorLead) {
+    public LeadService(
+            LeadRepository repositoryLead, LeadMapper mapperLead, LeadValidatorI validatorLead) {
         this.repositoryLead = repositoryLead;
         this.mapperLead = mapperLead;
         this.validatorLead = validatorLead;
@@ -56,7 +60,7 @@ public class LeadService implements LeadServiceI {
      * @param leadDTO el objeto {@link LeadDTO} que contiene los datos del nuevo lead.
      * @return un objeto {@link LeadDTO} que representa al lead creado.
      * @throws IllegalStateException si el lead ya existe en la base de datos (por email).
-     * @throws ValidationException   si las validaciones de los campos del lead no son exitosas.
+     * @throws ValidationException si las validaciones de los campos del lead no son exitosas.
      */
     @Override
     @Transactional
@@ -95,9 +99,7 @@ public class LeadService implements LeadServiceI {
     public List<LeadDTO> getAllLeads() throws Exception {
         return Optional.of(repositoryLead.findAll())
                 .filter(leads -> !leads.isEmpty())
-                .map(leads -> leads.stream()
-                        .map(mapperLead::toDTO)
-                        .collect(Collectors.toList()))
+                .map(leads -> leads.stream().map(mapperLead::toDTO).collect(Collectors.toList()))
                 .orElseThrow(() -> new Exception("No existe ningún lead"));
     }
 
@@ -106,7 +108,7 @@ public class LeadService implements LeadServiceI {
      *
      * @param id el ID del lead que se desea obtener.
      * @return un objeto {@link LeadDTO} que representa al lead encontrado.
-     * @throws Exception           si el lead no existe o el ID no es válido.
+     * @throws Exception si el lead no existe o el ID no es válido.
      * @throws ValidationException si el ID no es válido según las reglas de validación.
      */
     @Override
@@ -133,7 +135,7 @@ public class LeadService implements LeadServiceI {
      *
      * @param email el correo electrónico del lead que se desea obtener.
      * @return un objeto {@link LeadDTO} que representa al lead encontrado.
-     * @throws Exception           si el lead no existe o el correo no es válido.
+     * @throws Exception si el lead no existe o el correo no es válido.
      * @throws ValidationException si el correo no es válido según las reglas de validación.
      */
     @Override
@@ -160,7 +162,7 @@ public class LeadService implements LeadServiceI {
      *
      * @param name el nombre del lead que se desea obtener.
      * @return una lista de objetos {@link LeadDTO} que representan a los leads encontrados.
-     * @throws Exception           si no existen leads con el nombre o si el nombre no es válido.
+     * @throws Exception si no existen leads con el nombre o si el nombre no es válido.
      * @throws ValidationException si el nombre no es válido según las reglas de validación.
      */
     @Override
@@ -177,9 +179,7 @@ public class LeadService implements LeadServiceI {
                 })
                 .map(repositoryLead::findByName)
                 .filter(leads -> !leads.isEmpty())
-                .map(leads -> leads.stream()
-                        .map(mapperLead::toDTO)
-                        .collect(Collectors.toList()))
+                .map(leads -> leads.stream().map(mapperLead::toDTO).collect(Collectors.toList()))
                 .orElseThrow(() -> new Exception("No existe ningún lead con ese nombre"));
     }
 
@@ -188,7 +188,7 @@ public class LeadService implements LeadServiceI {
      *
      * @param lastname el apellido del lead o los leads que se desea obtener.
      * @return una lista de objetos {@link LeadDTO} que representan a los leads encontrados.
-     * @throws Exception           si no existen leads con el apellido o si el apellido no es válido.
+     * @throws Exception si no existen leads con el apellido o si el apellido no es válido.
      * @throws ValidationException si el apellido no es válido según las reglas de validación.
      */
     @Override
@@ -205,33 +205,34 @@ public class LeadService implements LeadServiceI {
                 })
                 .map(repositoryLead::findByLastname)
                 .filter(leads -> !leads.isEmpty())
-                .map(leads -> leads.stream()
-                        .map(mapperLead::toDTO)
-                        .collect(Collectors.toList()))
+                .map(leads -> leads.stream().map(mapperLead::toDTO).collect(Collectors.toList()))
                 .orElseThrow(() -> new Exception("No existe ningún lead con ese apellido"));
     }
 
     /**
-     * Actualiza la información de un lead en la base de datos.
-     * <br><br>
-     * Este método permite actualizar los detalles de un lead existente en la base de datos. Primero,
-     * se busca el lead por su ID. Si el lead existe, se actualizan los campos del lead con los
-     * valores proporcionados en el objeto {@link LeadDTO}. Luego, se validan los nuevos valores antes de
-     * guardar el lead actualizado. Si alguno de los valores es inválido, se lanza una excepción de validación.
-     * <br><br>
-     * **Transacciones (Spring Boot):** Este método está marcado con la anotación
-     * `@Transactional`, lo que significa que la operación de actualización se ejecutará dentro de una transacción de Spring.
-     * Si ocurre algún error, la transacción se revertirá, asegurando que los cambios no se apliquen si algo falla en el proceso.
-     * <br><br>
-     * **Rollback:** Las excepciones que extienden `RuntimeException` causarán un rollback automático, mientras que
-     * las excepciones comprobadas, como `ValidationException`, no harán que la transacción se revierta a menos que se
-     * indique explícitamente lo contrario.
+     * Actualiza la información de un lead en la base de datos. <br>
+     * <br>
+     * Este método permite actualizar los detalles de un lead existente en la base de datos.
+     * Primero, se busca el lead por su ID. Si el lead existe, se actualizan los campos del lead con
+     * los valores proporcionados en el objeto {@link LeadDTO}. Luego, se validan los nuevos valores
+     * antes de guardar el lead actualizado. Si alguno de los valores es inválido, se lanza una
+     * excepción de validación. <br>
+     * <br>
+     * **Transacciones (Spring Boot):** Este método está marcado con la anotación `@Transactional`,
+     * lo que significa que la operación de actualización se ejecutará dentro de una transacción de
+     * Spring. Si ocurre algún error, la transacción se revertirá, asegurando que los cambios no se
+     * apliquen si algo falla en el proceso. <br>
+     * <br>
+     * **Rollback:** Las excepciones que extienden `RuntimeException` causarán un rollback
+     * automático, mientras que las excepciones comprobadas, como `ValidationException`, no harán
+     * que la transacción se revierta a menos que se indique explícitamente lo contrario.
      *
-     * @param id          el identificador del lead a actualizar.
+     * @param id el identificador del lead a actualizar.
      * @param updatedLead el objeto {@link LeadDTO} que contiene los nuevos valores para el lead.
      * @return un objeto {@link LeadDTO} con la información actualizada del lead.
-     * @throws Exception           si el lead no se pudo actualizar debido a algún error general.
-     * @throws ValidationException si alguno de los campos del lead proporcionado no es válido según las reglas de validación.
+     * @throws Exception si el lead no se pudo actualizar debido a algún error general.
+     * @throws ValidationException si alguno de los campos del lead proporcionado no es válido según
+     *     las reglas de validación.
      * @see LeadDTO
      * @see ValidationException
      * @see Transactional
@@ -243,9 +244,14 @@ public class LeadService implements LeadServiceI {
         LeadDTO existingLead = getLeadById(id);
         return Optional.of(updatedLead)
                 .map(dto -> {
-                    existingLead.setName(dto.getName() != null ? dto.getName() : existingLead.getName());
-                    existingLead.setLastname(dto.getLastname() != null ? dto.getLastname() : existingLead.getLastname());
-                    existingLead.setEmail(dto.getEmail() != null ? dto.getEmail() : existingLead.getEmail());
+                    existingLead.setName(
+                            dto.getName() != null ? dto.getName() : existingLead.getName());
+                    existingLead.setLastname(
+                            dto.getLastname() != null
+                                    ? dto.getLastname()
+                                    : existingLead.getLastname());
+                    existingLead.setEmail(
+                            dto.getEmail() != null ? dto.getEmail() : existingLead.getEmail());
                     return existingLead;
                 })
                 .map(dto -> {
@@ -266,22 +272,26 @@ public class LeadService implements LeadServiceI {
     }
 
     /**
-     * Elimina un lead de la base de datos.
-     * <br><br>
-     * Este método permite eliminar un lead de la base de datos utilizando su ID. Primero, se verifica
-     * si el lead existe. Si el lead existe, se elimina de la base de datos. Si no se encuentra
-     * el lead con el ID proporcionado, se lanza una excepción indicando que el lead no existe.
-     * <br><br>
-     * **Transacciones (Spring Boot):** Este método está marcado con `@Transactional`, lo que garantiza
-     * que si ocurre algún error durante la eliminación (por ejemplo, si el lead no existe o si hay un fallo
-     * en la base de datos), la transacción será revertida y no se eliminará el lead.
-     * <br><br>
-     * **Rollback:** Al igual que los otros métodos, si ocurre una excepción de tipo `RuntimeException`, Spring
-     * realizará un rollback automáticamente para mantener la integridad de los datos.
+     * Elimina un lead de la base de datos. <br>
+     * <br>
+     * Este método permite eliminar un lead de la base de datos utilizando su ID. Primero, se
+     * verifica si el lead existe. Si el lead existe, se elimina de la base de datos. Si no se
+     * encuentra el lead con el ID proporcionado, se lanza una excepción indicando que el lead no
+     * existe. <br>
+     * <br>
+     * **Transacciones (Spring Boot):** Este método está marcado con `@Transactional`, lo que
+     * garantiza que si ocurre algún error durante la eliminación (por ejemplo, si el lead no existe
+     * o si hay un fallo en la base de datos), la transacción será revertida y no se eliminará el
+     * lead. <br>
+     * <br>
+     * **Rollback:** Al igual que los otros métodos, si ocurre una excepción de tipo
+     * `RuntimeException`, Spring realizará un rollback automáticamente para mantener la integridad
+     * de los datos.
      *
      * @param id el identificador del lead que se desea eliminar.
      * @return un mensaje indicando que el lead ha sido eliminado correctamente.
-     * @throws Exception si el lead no existe o si ocurre un error durante el proceso de eliminación.
+     * @throws Exception si el lead no existe o si ocurre un error durante el proceso de
+     *     eliminación.
      * @see LeadDTO
      * @see Transactional
      */

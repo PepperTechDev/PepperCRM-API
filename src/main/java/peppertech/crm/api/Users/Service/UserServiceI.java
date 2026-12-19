@@ -1,18 +1,19 @@
 package peppertech.crm.api.Users.Service;
 
 import jakarta.validation.ValidationException;
+
 import org.springframework.security.core.userdetails.UserDetailsService;
+
 import peppertech.crm.api.Users.Model.DTO.UserDTO;
 
 import java.util.List;
 
 /**
- * Interfaz que define los métodos para la gestión de usuarios.
- * Esta interfaz extiende {@link UserDetailsService}, lo que permite integrar
- * las funcionalidades de autenticación de usuarios en un sistema basado en Spring Security.
- * Los métodos permiten crear, obtener, actualizar y eliminar usuarios,
- * así como realizar búsquedas por diferentes criterios como nombre, apellido,
- * correo electrónico y rol.
+ * Interfaz que define los métodos para la gestión de usuarios. Esta interfaz extiende {@link
+ * UserDetailsService}, lo que permite integrar las funcionalidades de autenticación de usuarios en
+ * un sistema basado en Spring Security. Los métodos permiten crear, obtener, actualizar y eliminar
+ * usuarios, así como realizar búsquedas por diferentes criterios como nombre, apellido, correo
+ * electrónico y rol.
  */
 public interface UserServiceI extends UserDetailsService {
     /**
@@ -20,7 +21,8 @@ public interface UserServiceI extends UserDetailsService {
      *
      * @param userDTO el objeto que contiene los datos del nuevo usuario a crear.
      * @return el objeto {@link UserDTO} del usuario creado.
-     * @throws ValidationException,IllegalStateException si el usuario ya existe o si ocurre un error durante la creación.
+     * @throws ValidationException,IllegalStateException si el usuario ya existe o si ocurre un
+     *     error durante la creación.
      */
     UserDTO CreateUser(UserDTO userDTO) throws ValidationException, IllegalStateException;
 
@@ -45,7 +47,8 @@ public interface UserServiceI extends UserDetailsService {
      * Obtiene un usuario por su correo electrónico.
      *
      * @param email el correo electrónico del usuario a obtener.
-     * @return el objeto {@link UserDTO} correspondiente al usuario con el correo electrónico proporcionado.
+     * @return el objeto {@link UserDTO} correspondiente al usuario con el correo electrónico
+     *     proporcionado.
      * @throws Exception si no se encuentra el usuario o si ocurre un error.
      */
     UserDTO getUserByEmail(String email) throws Exception;
@@ -88,10 +91,11 @@ public interface UserServiceI extends UserDetailsService {
     /**
      * Actualiza los datos de un usuario.
      *
-     * @param id          el identificador único del usuario a actualizar.
+     * @param id el identificador único del usuario a actualizar.
      * @param updatedUser un objeto {@link UserDTO} con los datos actualizados del usuario.
      * @return el objeto {@link UserDTO} con los datos del usuario actualizado.
-     * @throws Exception si no se encuentra el usuario o si ocurre un error durante la actualización.
+     * @throws Exception si no se encuentra el usuario o si ocurre un error durante la
+     *     actualización.
      */
     UserDTO UpdateUser(String id, UserDTO updatedUser) throws Exception;
 
@@ -103,5 +107,4 @@ public interface UserServiceI extends UserDetailsService {
      * @throws Exception si no se encuentra el usuario o si ocurre un error durante la eliminación.
      */
     String DeleteUser(String id) throws Exception;
-
 }

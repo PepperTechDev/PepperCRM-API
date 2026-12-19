@@ -4,6 +4,7 @@ import org.bson.types.ObjectId;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
+
 import peppertech.crm.api.Tasks.Model.DTO.ColumnDTO;
 import peppertech.crm.api.Tasks.Model.Entity.Column;
 
@@ -35,7 +36,9 @@ public interface ColumnMapper {
 
     @Named("objectIdListToStringList")
     default List<String> objectIdListToStringList(List<ObjectId> ids) {
-        return ids != null ? ids.stream().map(ObjectId::toHexString).collect(Collectors.toList()) : null;
+        return ids != null
+                ? ids.stream().map(ObjectId::toHexString).collect(Collectors.toList())
+                : null;
     }
 
     @Named("stringListToObjectIdList")

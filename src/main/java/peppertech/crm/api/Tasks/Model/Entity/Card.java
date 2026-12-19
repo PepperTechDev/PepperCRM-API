@@ -1,12 +1,15 @@
 package peppertech.crm.api.Tasks.Model.Entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -17,9 +20,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-/**
- * Representa una tarea (tarjeta) dentro de una etapa del tablero Kanban.
- */
+/** Representa una tarea (tarjeta) dentro de una etapa del tablero Kanban. */
 @Data
 @Builder
 @NoArgsConstructor

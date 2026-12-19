@@ -1,9 +1,11 @@
 package peppertech.crm.api.Tasks.Service;
 
 import jakarta.validation.ValidationException;
+
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import peppertech.crm.api.Tasks.Mapper.SubtaskMapper;
 import peppertech.crm.api.Tasks.Model.DTO.SubtaskDTO;
 import peppertech.crm.api.Tasks.Repository.SubtaskRepository;
@@ -23,7 +25,6 @@ public class SubtaskService implements SubtaskServiceI {
         this.subtaskMapper = subtaskMapper;
     }
 
-
     @Override
     public SubtaskDTO createSubtask(SubtaskDTO subtaskDTO) throws ValidationException {
         return null;
@@ -33,9 +34,7 @@ public class SubtaskService implements SubtaskServiceI {
     public List<SubtaskDTO> getAllSubtasks() throws Exception {
         return Optional.of(subtaskRepository.findAll())
                 .filter(boards -> !boards.isEmpty())
-                .map(users -> users.stream()
-                        .map(subtaskMapper::toDTO)
-                        .collect(Collectors.toList()))
+                .map(users -> users.stream().map(subtaskMapper::toDTO).collect(Collectors.toList()))
                 .orElseThrow(() -> new Exception("There is no subtask."));
     }
 

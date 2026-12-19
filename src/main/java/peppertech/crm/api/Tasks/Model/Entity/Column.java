@@ -2,10 +2,12 @@ package peppertech.crm.api.Tasks.Model.Entity;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -16,9 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Representa una fase o columna en un tablero Kanban.
- * Cada columna contiene un nombre, una descripción opcional, un color,
- * y una lista de tarjetas (tareas) asociadas.
+ * Representa una fase o columna en un tablero Kanban. Cada columna contiene un nombre, una
+ * descripción opcional, un color, y una lista de tarjetas (tareas) asociadas.
  */
 @Data
 @Builder
